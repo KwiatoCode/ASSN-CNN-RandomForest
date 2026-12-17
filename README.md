@@ -1,11 +1,17 @@
-# ASSN — rozpoznawanie alfabetu ASL w czasie rzeczywistym
+# Rozpoznawanie liter ASL · CNN i Random Forest
 
-Link dataset: https://www.kaggle.com/datasets/usifelshafie/american-sign-language-asl-hand-skeleton-dataset
+Aplikacja na iOS i macOS rozpoznaje litery amerykańskiego alfabetu palcowego w obrazie z kamery. Apple Vision wykrywa punkty dłoni. Sieć konwolucyjna wyodrębnia cechy z obrazu szkieletu, a Random Forest wybiera literę.
 
-> Kamera → szkielet dłoni → obraz 400×400 → **CNN trenowana od podstaw** → **Random Forest** → litera A–Z
+**Pytanie badawcze** — czy cechy wyuczone przez CNN pomogą rozpoznawać gesty przy zmianie położenia dłoni? W [wariancie bazowym](https://github.com/KwiatoCode/ASL) klasyfikator korzysta bezpośrednio z pikseli obrazu 50 × 50.
 
-Aplikacja na iOS i macOS (SwiftUI + Apple Vision + Core ML).
-Projekt: `~/Desktop/ASSN/ASSN.xcodeproj`
+**Jak czytać wyniki** — pilotaż obejmował 10% obrazów z jednego źródła. Wynik na tym podziale nie pozwala określić skuteczności dla nowych osób korzystających z kamery telefonu. Litery J i Z wymagają też informacji o ruchu.
+
+## Od czego zacząć
+
+- [Projekt Xcode](ASSN.xcodeproj/) — otwórz w Xcode na macOS, aby przejrzeć aplikację.
+- [Klasyfikacja w Swift](ASSN/Recognition/SignClassifier.swift) — wyznaczanie i wygładzanie predykcji.
+- [Trening i eksport modelu](tools/build_coreml.py) — przygotowanie klasyfikatora w Pythonie.
+- [Zbiór danych na Kaggle](https://www.kaggle.com/datasets/usifelshafie/american-sign-language-asl-hand-skeleton-dataset)
 
 ---
 
